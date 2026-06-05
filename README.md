@@ -5,7 +5,7 @@ Trabalho da disciplina **T303-26 — Projeto de Sistema Operacional**, Universid
 Simulador em Java de um sistema de arquivos persistido em um único arquivo de imagem,
 com **Write-Ahead Logging (WAL)** para garantir atomicidade das operações diante de falhas.
 
-**Repositório:** <https://gitlab.com/unifor1830116/sistemas-operacionais/simulador-filesystem>
+**Repositório:** <https://github.com/Lucaslust/av3so>
 
 ### Dupla
 

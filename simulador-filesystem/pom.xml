@@ -9,7 +9,7 @@
   <version>1.0.0</version>
 
   <name>simulador-filesystem</name>
-  <url>https://gitlab.com/unifor1830116/sistemas-operacionais/simulador-filesystem</url>
+  <url>https://github.com/Lucaslust/av3so</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
