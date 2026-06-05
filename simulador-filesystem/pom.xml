@@ -9,13 +9,13 @@
   <version>1.0.0</version>
 
   <name>simulador-filesystem</name>
-  <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <url>https://gitlab.com/unifor1830116/sistemas-operacionais/simulador-filesystem</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>25</maven.compiler.source>
-    <maven.compiler.target>25</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <exec.mainClass>com.unifor.os.Main</exec.mainClass>
   </properties>
 
   <dependencies>
@@ -71,5 +71,16 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <!-- permite rodar a aplicacao com: mvn exec:java -Dexec.args="..." -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration>
+          <mainClass>com.unifor.os.Main</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

@@ -1,9 +1,16 @@
 # Simulador de Sistema de Arquivos com Journaling
 
-Trabalho final da disciplina de Sistemas Operacionais — Universidade de Fortaleza.
+Trabalho da disciplina **T303-26 — Projeto de Sistema Operacional**, Universidade de Fortaleza.
 
 Simulador em Java de um sistema de arquivos persistido em um único arquivo de imagem,
 com **Write-Ahead Logging (WAL)** para garantir atomicidade das operações diante de falhas.
+
+**Repositório:** <https://gitlab.com/unifor1830116/sistemas-operacionais/simulador-filesystem>
+
+### Dupla
+
+- Lucas Lustosa Dias
+- João Pedro Alexandrino Brasil
 
 ---
 
@@ -212,7 +219,7 @@ src/main/java/com/unifor/os/
 
 ### Pré-requisitos
 
-- **Java 21+** (o `pom.xml` usa source/target 25; se preferir, ajuste para sua versão).
+- **Java 21+** (o `pom.xml` está configurado para source/target **21**).
 - **Maven 3.6+**
 
 ### Compilar
@@ -221,6 +228,14 @@ src/main/java/com/unifor/os/
 cd simulador-filesystem
 mvn compile
 ```
+
+> **Alternativa sem o plugin `exec`** — depois de `mvn compile`, é possível rodar
+> diretamente com o `java`, substituindo `mvn exec:java -Dexec.args="..."` por:
+>
+> ```bash
+> java -cp target/classes com.unifor.os.Main formatar disco.img 32768
+> java -cp target/classes com.unifor.os.Main montar disco.img
+> ```
 
 ### Formatar uma imagem
 
