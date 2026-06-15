@@ -166,7 +166,8 @@ src/main/java/com/unifor/os/
 │   ├── Diretorio.java         ← leitura/escrita de entradas
 │   ├── Formatador.java        ← cria imagem zerada + superblock
 │   ├── Sistema.java           ← monta e expõe API de baixo nível, controla transações
-│   └── Operacoes.java         ← API de alto nível em transações WAL
+│   ├── Operacoes.java         ← API de alto nível em transações WAL
+│   └── FileSystemSimulator.java ← fachada de "chamadas de métodos" (API pública)
 ├── journal/
 │   ├── TipoRegistro.java
 │   └── Journal.java           ← grava BEGIN/WRITE/COMMIT + recovery
@@ -199,6 +200,12 @@ src/main/java/com/unifor/os/
 
 - **`Operacoes`** — API de alto nível. Cada operação é envelopada em
   `iniciarTransacao` → executar → `commitTransacao`. Em caso de exceção, aborta.
+
+- **`FileSystemSimulator`** — fachada pública do simulador. Expõe, com nomes diretos
+  (`copiarArquivo`, `apagarArquivo`, `renomearArquivo`, `criarDiretorio`,
+  `apagarDiretorio`, `renomearDiretorio`, `listarDiretorio`), o uso por **chamadas
+  de métodos** sugerido no enunciado. Internamente apenas delega para `Operacoes`.
+  O comando `demo` (ver Parte 4) executa uma sequência dessas chamadas.
 
 - **`Journal`** — escreve registros e implementa `aplicarRecuperacao()`.
 
@@ -254,6 +261,17 @@ Você pode usar valores menores para testes (mínimo: 32 blocos).
 ```bash
 mvn -q exec:java -Dexec.mainClass=com.unifor.os.Main \
     -Dexec.args="info disco.img"
+```
+
+### Modo "chamadas de métodos" (demo)
+
+Executa uma sequência de operações chamando diretamente a fachada
+`FileSystemSimulator` (criar diretório, criar/escrever/ler arquivo, copiar,
+renomear, apagar e listar), imprimindo cada passo:
+
+```bash
+mvn -q exec:java -Dexec.mainClass=com.unifor.os.Main \
+    -Dexec.args="demo disco.img"
 ```
 
 ### Montar e usar o shell
